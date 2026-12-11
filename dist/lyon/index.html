@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VGKW1BH02W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VGKW1BH02W');
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08151D">
+<meta name="description" content="STREET — un jeu pour se familiariser avec les volumes de trafic routier. Des données de trafic et un jeu proposés par Fluxelo, l'offre Data & Mobilité de setec international.">
+<title>STREET — un jeu Fluxelo</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Accueil : lancement en deux temps — le mode, puis le terrain -->
+  <section id="home" class="screen">
+    <div class="launch" id="launch">
+      <div class="lpane" id="pane-mode">
+        <div class="home-inner">
+          <div class="brand">STREET</div>
+          <div class="brand-sub"><span class="bs1">Un jeu pour se familiariser avec</span><span class="bs2">les volumes de trafic routier</span></div>
+          <p class="mprompt">Choisis ton mode<span class="mcaret"></span></p>
+          <div class="menu">
+            <button id="btn-play" class="menu-item" type="button">VIS-À-VIS</button>
+            <button id="btn-estim" class="menu-item" type="button">LE JUSTE FLUX</button>
+          </div>
+          <p class="home-stats hidden" id="home-stats"></p>
+          <div class="sign only-desk">
+            <p class="sign-l1">Un jeu et des données de trafic routier proposés par&nbsp;<a href="https://fluxelo.fr/?utm_source=street&utm_medium=referral&utm_campaign=street&utm_content=footer" target="_blank" rel="noopener noreferrer">Fluxelo</a></p>
+            <p class="sign-l2">L’offre Data &amp; Mobilité de <a href="https://inter.setec.fr/" target="_blank" rel="noopener noreferrer">setec&nbsp;international</a></p>
+          </div>
+          <div class="hfoot foot only-desk" data-foot></div>
+          <footer class="hfoot home-foot">
+            <p>Un jeu et des <a href="comprendre.html">données de trafic routier</a><br>
+              proposés par&nbsp;<a class="fx" href="https://fluxelo.fr/?utm_source=street&utm_medium=referral&utm_campaign=street&utm_content=footer" target="_blank" rel="noopener noreferrer">Fluxelo</a><a class="li" href="https://www.linkedin.com/in/edouard-jourdan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></p>
+          </footer>
+        </div>
+      </div>
+      <div class="lpane" id="pane-terr" inert>
+        <button class="pback" id="pback" type="button" aria-label="Revenir au choix du mode">‹ modes</button>
+        <div class="home-inner">
+          <div class="pmode" id="pmode">VIS-À-VIS</div>
+          <p class="mprompt pinv">Choisis ta ville<span class="mcaret"></span></p>
+          <div class="terr-list" id="terr-list"></div>
+          <p class="home-more hidden" id="cv-more"><button class="link-more" id="cv-open" type="button">Voter pour la prochaine ville</button></p>
+          <div class="hfoot foot" data-foot></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vis-à-vis : deux photos, une carte commune à la demande -->
+  <section id="duel" class="screen hidden">
+    <header class="hud">
+      <div class="hud-left"><a class="hud-brand" href="#" id="brand-home"><span class="hud-name">STREET</span><span class="hud-by">by Fluxelo</span></a><span class="hud-terr" id="hud-terr"></span></div>
+      <div class="hud-center"><span id="hud-round"></span><span class="hud-pips" id="hud-pips"></span></div>
+      <div class="hud-right" id="hud-score"></div>
+    </header>
+    <h2 class="question">Quelle rue est la <em>plus circulée</em>&nbsp;?</h2>
+    <div class="stack" id="stack">
+      <article class="ph" id="ph-a"></article>
+      <article class="ph" id="ph-b"></article>
+      <div class="mapbox" id="mapbox"><div class="map" id="map"></div></div>
+    </div>
+    <div class="bar3" id="bar">
+      <button class="ans a" id="ans-a" type="button"></button>
+      <button class="tgl" id="tgl" type="button"></button>
+      <button class="ans b" id="ans-b" type="button"></button>
+    </div>
+    <div class="verdict hidden" id="verdict">
+      <div class="verdict-text">
+        <div class="verdict-badge" id="verdict-badge"></div>
+        <div class="why" id="why"></div>
+      </div>
+      <div class="vrow">
+        <button class="tgl" id="tgl-v" type="button"></button>
+        <button class="cta" id="btn-next" type="button">Défi suivant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le Juste Flux : une photo, une carte à la demande -->
+  <section id="estim" class="screen hidden">
+    <header class="hud">
+      <div class="hud-left"><a class="hud-brand" href="#" id="brand-home-e"><span class="hud-name">STREET</span><span class="hud-by">by Fluxelo</span></a><span class="hud-terr" id="hud-terr-e"></span></div>
+      <div class="hud-center"><span id="hud-round-e"></span><span class="hud-pips" id="hud-pips-e"></span></div>
+      <div class="hud-right" id="hud-score-e"></div>
+    </header>
+    <h2 class="question">Combien de véhicules passent <em>chaque jour</em> sur cette rue&nbsp;?</h2>
+    <div class="stack single" id="stack-e">
+      <article class="ph" id="ph-e"></article>
+      <div class="mapbox" id="mapbox-e"><div class="map" id="map-e"></div></div>
+      <button class="tgl tgl-float" id="tgl-e" type="button"></button>
+    </div>
+    <div class="estim-bands" id="estim-bands"></div>
+    <div class="verdict hidden" id="verdict-e">
+      <div class="verdict-text">
+        <div class="verdict-badge" id="verdict-badge-e"></div>
+      </div>
+      <div class="vrow">
+        <button class="cta" id="btn-next-e" type="button">Défi suivant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bilan de bloc : respiration toutes les 4 défis, pas une fin de partie -->
+  <section id="recap" class="screen hidden">
+    <div class="home-inner recap-inner">
+      <div class="rec-kicker" id="rec-kicker"></div>
+      <div class="rec-score" id="rec-score"></div>
+      <div class="rec-pips" id="rec-pips"></div>
+      <p class="rec-note" id="rec-note"></p>
+      <p class="rec-sum hidden" id="rec-sum"></p>
+      <div class="disc" id="rec-card"></div>
+      <div class="rec-acts">
+        <button id="rec-go" class="cta arcade" type="button">Encore 4 défis</button>
+        <div class="chips">
+          <button id="rec-city" class="chip" type="button">Changer de ville</button>
+          <button id="rec-mode" class="chip" type="button">Changer de mode</button>
+          <button id="rec-end" class="chip" type="button">Voir mon bilan</button>
+        </div>
+      </div>
+      <div class="sign sign-rec">
+        <p class="sign-l1">Un jeu et des données de trafic routier proposés par&nbsp;<a href="https://fluxelo.fr/?utm_source=street&utm_medium=referral&utm_campaign=street&utm_content=recap" target="_blank" rel="noopener noreferrer">Fluxelo</a></p>
+        <p class="sign-l2">L’offre Data &amp; Mobilité de <a href="https://inter.setec.fr/" target="_blank" rel="noopener noreferrer">setec&nbsp;international</a></p>
+      </div>
+      <div class="foot" data-foot></div>
+    </div>
+  </section>
+
+  <!-- Bilan global : toute la session -->
+  <section id="end" class="screen hidden">
+    <div class="home-inner end-inner">
+      <div class="end-kicker">Votre bilan</div>
+      <div class="end-score" id="end-score"></div>
+      <div class="end-rank" id="end-rank"></div>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="disc" id="disc"></div>
+      <div class="end-acts">
+        <button id="btn-again" class="cta arcade" type="button">Rejouer</button>
+        <div class="chips">
+          <button id="btn-city-e" class="chip" type="button">Changer de ville</button>
+          <button id="btn-mode-e" class="chip" type="button">Changer de mode</button>
+          <button id="btn-home" class="chip" type="button">Accueil</button>
+        </div>
+      </div>
+      <p class="end-games hidden" id="end-games"></p>
+      <div class="sign sign-end">
+        <p class="sign-l1">Un jeu et des données de trafic routier proposés par&nbsp;<a href="https://fluxelo.fr/?utm_source=street&utm_medium=referral&utm_campaign=street&utm_content=end_screen" target="_blank" rel="noopener noreferrer">Fluxelo</a></p>
+        <p class="sign-l2">L’offre Data &amp; Mobilité de <a href="https://inter.setec.fr/" target="_blank" rel="noopener noreferrer">setec&nbsp;international</a></p>
+      </div>
+      <div class="foot" data-foot></div>
+    </div>
+  </section>
+
+  <!-- Changer de ville : feuille en bas d'écran (mobile), modale au bureau.
+       « Voter pour la prochaine ville » vit ici — le seul endroit canonique. -->
+  <div id="sheet" class="fb sheet hidden">
+    <div class="fb-box sheet-box">
+      <button id="sheet-close" class="sheet-x" type="button" aria-label="Fermer">×</button>
+      <div class="fb-title" id="sheet-title">Changer de ville</div>
+      <div class="sheet-list" id="sheet-list"></div>
+      <div class="sheet-vote">
+        <span class="sheet-vote-q">Votre ville n’est pas là&nbsp;?</span>
+        <button id="cv-open-s" class="link-more" type="button">Voter pour la prochaine ville</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast éphémère : confirmations courtes (signalement, réponse…) -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Feedback : UNE modale, toutes les portes d'entrée -->
+  <div id="fb" class="fb hidden">
+    <div class="fb-box">
+      <div class="fb-title" id="fb-title">Une idée, un bug, une rue à ajouter&nbsp;?</div>
+      <p class="fb-sub" id="fb-sub"></p>
+      <textarea id="fb-text" rows="4" placeholder="Votre suggestion…"></textarea>
+      <div class="fb-row">
+        <button id="fb-copy" class="cta" type="button">Envoyer</button>
+        <button id="fb-close" class="fb-x" type="button">Fermer</button>
+      </div>
+      <p class="fb-link hidden" id="fb-link">Vous préférez en discuter&nbsp;? <a id="fb-li" href="https://www.linkedin.com/in/edouard-jourdan/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;→</a></p>
+    </div>
+  </div>
+
+  <!-- Et votre ville ? : classement + recherche de commune (geo.api.gouv.fr) -->
+  <div id="cv" class="fb hidden">
+    <div class="fb-box cv-box">
+      <div class="fb-title">Demander une ville</div>
+      <input id="cv-q" class="cv-q" type="text" inputmode="search" autocomplete="off"
+             placeholder="Recherchez une commune…">
+      <div id="cv-results" class="cv-results hidden"></div>
+      <div class="cv-kicker">Les villes les plus demandées</div>
+      <div id="cv-list" class="cv-list"></div>
+      <div class="fb-row">
+        <button id="cv-close" class="fb-x" type="button">Fermer</button>
+      </div>
+      <p class="fb-hint">Ces demandes guident le choix des prochains terrains de jeu — sans engagement d'ordre ni de date.</p>
+    </div>
+  </div>
+
+  <!-- Signalement photo : 4 motifs + commentaire facultatif -->
+  <div id="rp" class="fb hidden">
+    <div class="fb-box">
+      <div class="fb-title">La photo a un problème&nbsp;?</div>
+      <p class="rp-name" id="rp-name"></p>
+      <div class="rp-opts" id="rp-opts"></div>
+      <textarea id="rp-comment" rows="2" placeholder="Précision facultative…"></textarea>
+      <div class="fb-row">
+        <button id="rp-send" class="cta" type="button">Envoyer le signalement</button>
+        <button id="rp-close" class="fb-x" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

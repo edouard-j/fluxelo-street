@@ -1,0 +1,19 @@
+# Données locales volumineuses (~283 Mo)
+tmja_rhone/
+
+# GeoPackages sources multi-territoires (~544 Mo, meme nature que tmja_rhone/)
+data_fluxelo/
+
+# Environnement local, caches prives (contiennent des donnees derivees Fluxelo : ne jamais commiter)
+.venv/
+cache/
+__pycache__/
+.devin/
+
+# Donnees privees derivees Fluxelo (TMJA exacts, ids internes, revue) : ne jamais commiter
+# corpus_private_<slug>.json = corpus de travail par territoire (TMJA exacts, yhat/res, ids internes)
+data/corpus_private*.json
+data/photo_review.json
+data/photo_overrides.json
+data/photo_ban.json
+lab/

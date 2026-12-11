@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VGKW1BH02W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VGKW1BH02W');
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprendre le trafic routier — STREET</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="learn-main">
+  <a class="learn-back" href="index.html">← Retour au jeu</a>
+  <h1 class="learn-title">5&nbsp;000 véhicules par jour, c'est beaucoup&nbsp;?</h1>
+  <p class="learn-sub">Et 15&nbsp;000&nbsp;? 30&nbsp;000&nbsp;? Les chiffres du trafic sont partout&nbsp;: dans les articles de journaux, études, les projets d'aménagement, les débats publics. Mais ils restent difficiles à se représenter quand on ne les manipule pas tous les jours.</p>
+
+  <section class="learn-sec">
+    <h2>Pourquoi STREET.</h2>
+    <p>STREET confronte trois choses, défi après défi&nbsp;: <strong>une rue réelle</strong>, <strong>ce qu'on en voit</strong>, et <strong>un ordre de grandeur de trafic</strong>. En jouant, on apprend à rapprocher les trois — et l'intuition vient.</p>
+    <p>Attention, une photo ne permet pas de mesurer le trafic. Elle montre un instant&nbsp;; le chiffre du jeu décrit une journée entière, en moyenne sur l'année. L'apparence est parfois trompeuse, la fonction d'une route compte souvent plus que sa largeur. C'est justement cette distance entre ce qu'on croit voir et ce qui s'y passe que le jeu entraîne.</p>
+  </section>
+
+  <section class="learn-sec">
+    <h2>Mettre des images sur les chiffres.</h2>
+    <p>Le chiffre du jeu, c'est le <strong>trafic journalier</strong>&nbsp;: le nombre de véhicules qui passent en moyenne chaque jour de l'année, <strong>dans les deux sens</strong> — la pointe du matin comme le creux de la nuit. Les spécialistes l'appellent TMJA&nbsp;; retenez surtout les ordres de grandeur.</p>
+    <div class="learn-scale" id="learn-scale"></div>
+    <p class="learn-rep">Sur la plupart des réseaux, la grande majorité des kilomètres de route reste sous <strong>2&nbsp;000 véhicules par jour</strong>&nbsp;; au-delà de <strong>10&nbsp;000</strong>, on est sur des axes structurants. Entre les deux, tout se joue — c'est le terrain de STREET.</p>
+  </section>
+
+  <section class="learn-sec">
+    <h2>Comment sait-on combien de véhicules passent sur une route&nbsp;?</h2>
+    <p>À certains endroits, on les compte directement. Des <strong>capteurs permanents</strong> suivent le trafic toute l'année&nbsp;; ces mesures peuvent être publiées par les gestionnaires routiers et diffusées via des plateformes comme <a href="https://avatar.cerema.fr" target="_blank" rel="noopener noreferrer">Avatar&nbsp;(Cerema)</a>. À d'autres endroits, on installe temporairement des radars ou des <strong>tubes pneumatiques</strong>, généralement pendant quelques jours.</p>
+    <div class="cov" aria-hidden="true">
+      <div class="cov-row">
+        <span class="cov-label">Comptage permanent</span>
+        <div class="cov-axis">
+          <span class="cov-tick">Jan</span>
+          <div class="cov-track"><i class="cov-fill"></i></div>
+          <span class="cov-tick">Déc</span>
+        </div>
+      </div>
+      <div class="cov-row">
+        <span class="cov-label">Comptage temporaire</span>
+        <div class="cov-axis">
+          <span class="cov-tick">Jan</span>
+          <div class="cov-track"><i class="cov-fill cov-thin"></i><span class="cov-mark">1 semaine</span></div>
+          <span class="cov-tick">Déc</span>
+        </div>
+      </div>
+    </div>
+    <p>Mais impossible de placer un compteur sur chaque rue. Fluxelo change donc d'échelle en utilisant notamment les <strong>FCD</strong>, des données issues des déplacements de véhicules connectés. Ces observations sont ensuite redressées à l'aide des données de comptage et d'autres informations pour estimer le trafic réel sur le réseau.</p>
+    <p>C'est cette estimation que vous retrouvez dans STREET&nbsp;: pas le nombre exact de véhicules passés devant une photo, mais un <strong>ordre de grandeur</strong> du trafic quotidien de la route.</p>
+    <div class="cov cov--net" aria-hidden="true">
+      <div class="cov-state">
+        <span class="cov-label">Mesurer à quelques endroits</span>
+        <svg class="cov-net" viewBox="0 0 340 60" fill="none">
+          <defs>
+            <path id="covnet-a" d="M8 34 L70 30 L130 34 L200 30 L268 34 L336 30
+                                   M42 8 L96 26 L152 40 L214 52
+                                   M56 56 L120 42 L182 28 L252 15 L302 7
+                                   M222 4 L230 20 L226 42 L234 58"/>
+            <path id="covnet-b" d="M130 34 L116 17 M96 26 L82 45 M214 52 L244 58
+                                   M252 15 L266 2 M302 7 L324 15 M268 34 L290 49
+                                   M200 30 L218 14"/>
+            <linearGradient id="covg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5e9cbf"/>
+              <stop offset=".45" stop-color="#E1832F"/>
+              <stop offset="1" stop-color="#f2a65a"/>
+            </linearGradient>
+          </defs>
+          <use href="#covnet-a" stroke="#5e9cbf" stroke-width="1.5" stroke-linecap="round" opacity=".22"/>
+          <use href="#covnet-b" stroke="#5e9cbf" stroke-width="1.1" stroke-linecap="round" opacity=".22"/>
+          <g fill="#a9cde2">
+            <circle cx="127" cy="34" r="3"/><circle cx="96" cy="26" r="3"/>
+            <circle cx="230" cy="19" r="3"/><circle cx="268" cy="34" r="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cov-flux">
+        <span class="cov-flux-arrow">→</span>
+        <span class="cov-flux-name">Fluxelo</span>
+      </div>
+      <div class="cov-state">
+        <span class="cov-label cov-label--f">Estimer sur tout le réseau</span>
+        <svg class="cov-net" viewBox="0 0 340 60" fill="none">
+          <use href="#covnet-a" stroke="url(#covg)" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+          <use href="#covnet-b" stroke="url(#covg)" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn-sec learn-flux">
+    <h2>Pourquoi Fluxelo a fait ce jeu.</h2>
+    <p><strong>Fluxelo</strong> travaille avec les données de trafic routier&nbsp;: elle l'estime à l'échelle de territoires entiers, pour toutes les routes — y compris celles où personne n'a jamais posé de compteur. STREET est notre façon de rendre ces chiffres plus intuitifs et plus faciles à appréhender, même quand on ne les utilise pas tous les jours.</p>
+    <p>Fluxelo est <strong>l'offre Data &amp; Mobilité de setec international</strong>.</p>
+    <p class="learn-flux-link"><a href="https://fluxelo.fr/?utm_source=street&utm_medium=referral&utm_campaign=street&utm_content=comprendre" target="_blank" rel="noopener noreferrer">fluxelo.fr</a></p>
+    <p class="learn-contact">Envie d'en discuter&nbsp;? <a href="https://www.linkedin.com/in/edouard-jourdan/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;→</a></p>
+  </section>
+
+  <footer class="learn-foot foot">
+    <a href="index.html?fb=1">Proposer des améliorations</a>
+    <a href="https://panoramax.fr/" target="_blank" rel="noopener noreferrer">Panoramax</a>
+  </footer>
+  <p class="learn-credits">Photos Panoramax (licence indiquée sous chaque photo) · Cartes © OpenStreetMap contributors, fond Esri · Chiffres&nbsp;: estimations Fluxelo.</p>
+</main>
+<script src="data/game.js"></script>
+<script>
+  // bandeau echelle : 4 rues reelles du corpus, de la plus calme a la plus chargee
+  (function () {
+    var el = document.getElementById("learn-scale");
+    var G = window.STREET_GAME;
+    if (!el || !G || !G.streets) { if (el) el.style.display = "none"; return; }
+    function fmt(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+    function gap(v) {
+      var s = 86400 / Math.max(1, v);
+      if (s < 1) return "plus d'un véhicule par seconde";
+      if (s < 60) return "un véhicule toutes les " + Math.round(s) + " secondes";
+      if (s < 3600) return "environ un véhicule toutes les " + Math.round(s / 60) + " minutes";
+      return "moins d'un véhicule par heure";
+    }
+    var arr = Object.keys(G.streets).map(function (k) { return G.streets[k]; })
+      .sort(function (a, b) { return a.tmja - b.tmja; });
+    if (!arr.length) { el.style.display = "none"; return; }
+    [0, 0.4, 0.75, 1].forEach(function (q) {
+      var s = arr[Math.min(arr.length - 1, Math.round(q * (arr.length - 1)))];
+      var card = document.createElement("figure");
+      card.className = "learn-card";
+      card.innerHTML =
+        '<img src="' + s.photo + '" alt="Photo de ' + s.name + '">' +
+        '<figcaption><b>' + s.name + '</b>' +
+        '<span class="learn-card-tmja">' + fmt(s.tmja) + " véhicules / jour</span>" +
+        '<span class="learn-card-gap">' + gap(s.tmja) + "</span></figcaption>";
+      el.appendChild(card);
+    });
+  })();
+</script>
+</body>
+</html>

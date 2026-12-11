@@ -1,0 +1,30 @@
+STREET — notices et attributions
+=================================
+
+Photographies
+-------------
+Les photos de rues proviennent de Panoramax
+(https://panoramax.openstreetmap.fr et https://panoramax.ign.fr) et sont
+utilisées conformément aux licences de chaque cliché. Le crédit exact
+(producteur, licence, année) est affiché avec chaque photo dans le jeu et
+renseigné dans dist/<territoire>/data/game.js (champs "credit" et
+"plink").
+
+Licences rencontrées : CC BY-SA 4.0, Licence Ouverte 2.0 (Etalab),
+CC-BY-SA-4.0. Les images sont reproduites dans dist/ après recadrage
+et recompression ; les crédits sont conservés.
+
+Ces photographies ne servent qu'à donner une perception de la rue :
+elle ne doit jamais servir à déduire le trafic (TMJA) affiché.
+
+Données de trafic
+-----------------
+Les valeurs de trafic (TMJA) publiées dans le jeu sont des estimations
+Fluxelo **volontairement arrondies** (voir scripts/publish.py,
+fonction publish_tmja). Elles ne constituent pas une donnée de trafic
+exploitable et ne doivent pas être reprises comme telle.
+
+Carte
+----
+Les fonds de carte utilisent des tuiles OpenStreetMap et Esri,
+conformément à leurs conditions d'utilisation.

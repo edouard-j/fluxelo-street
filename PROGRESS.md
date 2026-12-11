@@ -280,3 +280,13 @@ Décision :
 - `dist/` reste tracké dans le repo public (nécessaire pour les PR front via sync_ui.py et pour HF Spaces).
 
 Note environnement : `cache/` ≈ 1,7 Go en local dont profils Edge (`edgep*`) — nettoyage local possible, non fait (hors commit).
+
+## Checkpoint — bascule GitHub (repo public = lieu de dev)
+
+Fait :
+- Clone public `fluxelo-street/` (GitHub `edouard-j/fluxelo-street`) devient le dossier de travail principal ; l'ancien dossier `tmja-jeu/` (GitLab `gitlab.setec.com`) reste l'archive avec l'historique complet.
+- Données privées dupliquées (non trackées, gitignorées) : `data_fluxelo/` (568 Mo), `cache/` utile (~1,1 Go : photos/, pano_search/, sections_*.pkl, junctions, index — profils Edge et artefacts discovery exclus), `data/corpus_private_*.json` + `photo_review/ban/overrides.json`, `lab/` utile (review_photos, proposals, scripts — screenshots/profils exclus).
+- `.venv` recréé via `uv` (CPython 3.12) + `requirements.txt` ajouté au repo (deps : geopandas, pandas, numpy, scipy, shapely, pyproj, pillow, requests, flask, gunicorn, websocket-client).
+- Vérifs : `check_public.py` OK (605 fichiers), `check_dist.py` VERT, imports pipeline OK.
+
+Attention : sur ce clone, `main` = historique public snapshot ; chaque commit est public immédiatement. Les fichiers privés restent hors git (gitignore). GitLab = archive historique seulement, plus de push prévu.
